@@ -44,9 +44,9 @@ variable "log_group_prefixes" {
 }
 
 variable "dry_run" {
-  description = "Only report which log groups would get a retention (in the function's log), change nothing."
+  description = "Only report which log groups would get a retention (in the function's log), change nothing. Set false to apply."
   type        = bool
-  default     = false
+  default     = true
 }
 
 variable "schedule" {

@@ -34,7 +34,8 @@ def handler(event, context):
             logs.put_retention_policy(logGroupName=name, retentionInDays=days)
         except Exception as e:  # keep going; report at the end
             failed.append(f"{name}: {type(e).__name__}")
-    print(json.dumps({"retention_days": days, "dry_run": dry, "set": len(names) - len(failed), "failed": failed}))
+    print(json.dumps({"retention_days": days, "dry_run": dry, "set": 0 if dry else len(names) - len(failed),
+                      "would_set" if dry else "names": names, "failed": failed}))
     if failed:
         raise RuntimeError(f"{len(failed)} log groups not updated")
     return {"set": names}
