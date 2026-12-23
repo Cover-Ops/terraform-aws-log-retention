@@ -41,6 +41,11 @@ variable "log_group_prefixes" {
   description = "Only log groups whose names start with one of these, e.g. [\"/aws/lambda/\", \"/ecs/\"]. [\"\"] means every log group in the region."
   type        = list(string)
   default     = [""]
+  validation {
+    # An empty list would leave the function's IAM policy with no resources and fail at apply.
+    condition     = length(var.log_group_prefixes) > 0
+    error_message = "Give at least one prefix. Use [\"\"] for every log group in the region."
+  }
 }
 
 variable "dry_run" {
@@ -53,6 +58,10 @@ variable "schedule" {
   description = "When the sweep runs (EventBridge Scheduler expression, Asia/Kolkata time)."
   type        = string
   default     = "cron(0 3 * * ? *)"
+  validation {
+    condition     = can(regex("^(cron|rate|at)\\(.+\\)$", var.schedule))
+    error_message = "Use an EventBridge Scheduler expression: cron(...), rate(...) or at(...)."
+  }
 }
 
 variable "extra_tags" {

@@ -17,7 +17,7 @@ def to_set(groups, prefixes):
 
 def handler(event, context):
     days = int(os.environ["RETENTION_DAYS"])
-    prefixes = [p for p in os.environ.get("PREFIXES", "").split(",")] or [""]
+    prefixes = os.environ.get("PREFIXES", "").split(",")
     dry = os.environ.get("DRY_RUN") == "true"
     logs = boto3.client("logs")
     groups = []
