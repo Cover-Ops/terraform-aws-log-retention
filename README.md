@@ -57,7 +57,7 @@ Full example: [`examples/basic`](examples/basic).
 
 ## Tests
 
-`terraform test` runs plan-only checks with mocked providers: no account, no credentials, nothing created. `python test_logretention.py` checks which log groups the sweep would pick.
+`terraform test` runs plan-only checks: no account, no credentials, nothing created. The AWS provider is real but gets dummy credentials and an overridden account id, so the IAM statements the tests assert on are the ones the provider would really write. The tests need Terraform 1.11 or later; the module itself needs only 1.6. `python test_logretention.py` checks which log groups the sweep would pick.
 
 ## Good to know
 - **Logs older than the retention are deleted by CloudWatch soon after it is set.** Export anything you must keep first, or start with a longer `retention_days`.
