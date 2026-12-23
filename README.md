@@ -49,7 +49,15 @@ Full example: [`examples/basic`](examples/basic).
 | `extra_tags` | More tags to add to everything this kit creates. | `{}` |
 
 ## Outputs
-`tags`, `function_name`.
+
+| Name | Description |
+|---|---|
+| `tags` | The mandatory tags. Pass them to your provider's `default_tags` so everything you build carries them. |
+| `function_name` | The sweep function. Run it once by hand (Test in the Lambda console) to apply the retention now. |
+
+## Tests
+
+`terraform test` runs plan-only checks with mocked providers: no account, no credentials, nothing created. `python test_logretention.py` checks which log groups the sweep would pick.
 
 ## Good to know
 - **Logs older than the retention are deleted by CloudWatch soon after it is set.** Export anything you must keep first, or start with a longer `retention_days`.
